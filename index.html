@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simulador de Entrevistas</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN / REGISTER -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <h2 id="auth-title">Iniciar sesión</h2>
+
+      <form id="login-form" class="auth-form">
+        <input id="login-username" placeholder="Usuario" required />
+        <input id="login-pass" type="password" placeholder="Contraseña" required />
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+
+      <div class="auth-switch">
+        <p id="auth-switch-text">¿No tienes cuenta?
+          <a href="#" id="show-register">Regístrate</a>
+        </p>
+      </div>
+
+      <form id="register-form" class="auth-form hidden">
+        <input id="reg-username" placeholder="Nuevo usuario" required />
+        <input id="reg-pass" type="password" placeholder="Nueva contraseña" required />
+        <button id="reg-btn" type="submit" class="btn">Registrar</button>
+        <p style="font-size:13px; margin-top:8px;">
+          <a href="#" id="show-login">Volver a iniciar sesión</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <!-- Theme switch (left of user) -->
+      <div class="theme-switch">
+        <span class="theme-icon">🔆</span>
+        <label class="switch" title="Cambiar tema">
+          <input type="checkbox" id="theme-toggle" aria-label="Alternar tema">
+          <span class="slider"></span>
+        </label>
+        <span class="theme-icon">🌙</span>
+      </div>
+    </div>
+
+    <div id="user-info" class="user-info hidden">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn small">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <h1>Simulador de Entrevistas</h1>
+
+    <!-- Pantalla de bienvenida -->
+    <div id="welcome-box" class="box hidden">
+      <h2>Bienvenido, <span id="welcome-user"></span>!</h2>
+      <p>Selecciona el tipo de entrevista para comenzar.</p>
+      <button id="go-to-type-btn" class="btn">Continuar</button>
+    </div>
+
+    <!-- Selector de tipo de entrevista -->
+    <div id="type-box" class="box hidden">
+      <h2>Selecciona el tipo de entrevista</h2>
+      <button class="btn type-btn" data-type="laboral">Laboral</button>
+      <button class="btn type-btn" data-type="tecnica">Técnica</button>
+      <button class="btn type-btn" data-type="escolar">Escolar</button>
+      <button class="btn type-btn" data-type="profesional">Profesional</button>
+    </div>
+
+    <!-- Caja de preguntas -->
+    <div id="interview-box" class="box hidden">
+      <div class="progress-row">
+        <div id="progress-text">Pregunta 0 / 0</div>
+
+        <div class="circular-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 36 36" class="circular-ring" id="circular-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffd166"/>
+                <stop offset="100%" stop-color="#ff7b7b"/>
+              </linearGradient>
+            </defs>
+            <path class="circular-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path class="circular-bar" id="circular-bar" stroke="url(#grad1)" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          </svg>
+          <div class="circular-center">
+            <div id="circular-perc">0%</div>
+            <div class="circular-label">Progreso</div>
+          </div>
+        </div>
+      </div>
+
+      <p id="question-text" class="question-card">Haz clic en "Comenzar" para iniciar la entrevista.</p>
+      <div id="options-container" class="options"></div>
+
+      <div id="motivation" class="motivation hidden"></div>
+
+      <button id="next-btn" class="btn hidden">Siguiente</button>
+      <button id="start-btn" class="btn hidden">Comenzar</button>
+    </div>
+
+    <!-- Resultado -->
+    <div id="result-box" class="box hidden">
+      <h2>Resultado de la entrevista</h2>
+      <p id="result-text"></p>
+      <button class="btn" id="restart-btn">Reiniciar</button>
+      <button id="print-pdf-btn" class="btn">Imprimir PDF</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

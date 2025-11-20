@@ -1,0 +1,353 @@
+/* Fuente elegante */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --white-12: rgba(255,255,255,0.12);
+  --white-06: rgba(255,255,255,0.06);
+  --glass-blur: 18px;
+  --accent-dark: #6e56f6;
+  --accent-light: #5a8dee;
+  --progress-start: #ffd166;
+  --progress-end: #ff7b7b;
+  --circle-size: 56px; /* tamaño del widget */
+}
+
+/* Modo oscuro (por defecto) */
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Modo claro C2: degradado azul cielo -> morado claro */
+body.light {
+    background: linear-gradient(135deg, #b3e5ff, #d9ceff);
+    color: #111827;
+}
+
+/* Contenedor centro */
+.container {
+    width: 520px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Tarjetas tipo vidrio */
+.box {
+    background: var(--white-12);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    color: inherit;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    margin-top: 20px;
+    animation: slideUp 0.6s ease-out;
+}
+
+/* Versión clara de las tarjetas */
+body.light .box {
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+/* Títulos */
+h1, h2 {
+    text-align: center;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+/* Botones generales */
+.btn {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    color: inherit;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s ease, transform 0.18s ease;
+}
+
+/* Botón pequeño */
+.btn.small {
+    padding: 8px 10px;
+    width: auto;
+    font-size: 13px;
+}
+
+/* Efecto hover */
+.btn:hover {
+    background: white;
+    color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* Botones de opciones */
+.option-btn {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: inherit;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 12px;
+    transition: 0.18s;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+    /* new: subtle entrance */
+    transform-origin: left center;
+    animation: optionIn 0.28s ease;
+}
+
+.option-btn:hover {
+    background: white;
+    color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* Resaltado de opción seleccionada */
+.option-btn.selected {
+    background: rgba(255,255,255,0.95);
+    color: var(--accent-dark);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    animation: selectPop 0.28s cubic-bezier(.2,.9,.3,1);
+}
+
+/* subtle pulse for motivation */
+.option-btn.selected::after{
+  content: "";
+  display:block;
+  height:6px;
+  width:6px;
+  border-radius:50%;
+  margin-top:8px;
+  opacity:0.08;
+  background:var(--accent-dark);
+  animation: pulse 1.2s infinite;
+  visibility: hidden;
+}
+.option-btn.selected:hover::after { visibility: visible; }
+
+/* Ocultar elementos */
+.hidden {
+    display: none !important;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes optionIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes selectPop {
+  0% { transform: translateY(-2px) scale(0.98); }
+  60% { transform: translateY(-2px) scale(1.03); }
+  100% { transform: translateY(-2px) scale(1.01); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity:0.08; }
+  50% { transform: scale(1.45); opacity:0.02; }
+  100% { transform: scale(1); opacity:0.08; }
+}
+
+/* AUTH modal */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.auth-card {
+  background: rgba(255,255,255,0.06);
+  padding: 22px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  color: inherit;
+  backdrop-filter: blur(8px);
+}
+body.light .auth-card {
+  background: white;
+  color: #111827;
+}
+.auth-form input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* Topbar */
+.topbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  pointer-events: none;
+  z-index: 1000;
+}
+.topbar-left { pointer-events: auto; display:flex; align-items:center; gap:10px; }
+.user-info { pointer-events: auto; display:flex; gap:10px; align-items:center; color: inherit; }
+
+/* Switch estilo interruptor */
+.theme-switch { display:flex; gap:8px; align-items:center; font-size:14px; color: inherit; }
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255,255,255,0.2);
+  transition: .2s;
+  border-radius: 26px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .2s;
+  border-radius: 50%;
+}
+.switch input:checked + .slider {
+  background-color: rgba(255,255,255,0.9);
+}
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Progress row */
+.progress-row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+
+/* --- Circular progress styles (C1) --- */
+.circular-progress {
+  width: var(--circle-size);
+  height: var(--circle-size);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 6px;
+  backdrop-filter: blur(6px);
+}
+.circular-progress .circular-center {
+  position: absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events: none;
+}
+.circular-perc {
+  font-weight: 600;
+}
+.circular-label {
+  font-size: 10px;
+  opacity: 0.85;
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+/* SVG paths */
+.circular-ring {
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+}
+.circular-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.08);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+}
+.circular-bar {
+  fill: none;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.45s cubic-bezier(.2,.9,.3,1);
+}
+
+/* Small responsive adjustments */
+@media (max-width:560px) {
+  .container { width: 92%; }
+  :root{ --circle-size: 48px; }
+}
+
+/* question animation class */
+.question-animate {
+  animation: questionIn 0.38s ease;
+}
+@keyframes questionIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* motivation message */
+.motivation {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  display:inline-block;
+  font-size:14px;
+  color:inherit;
+}
+body.light .motivation {
+  background: rgba(0,0,0,0.04);
+}
+
+/* flash when finished */
+.finished-flash {
+  animation: finishedFlash 0.8s ease;
+}
+@keyframes finishedFlash {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0); transform: scale(1); }
+  30% { box-shadow: 0 12px 40px rgba(255,255,255,0.06); transform: scale(1.01); }
+  100% { box-shadow: 0 8px 25px rgba(0,0,0,0.25); transform: scale(1); }
+}
+
+/* Result tweaks */
+#result-text small { display:block; margin-top:8px; font-size:13px; opacity:0.85; color:inherit; }
